@@ -1,0 +1,100 @@
+pack_id: Gno-2.5-TSCS
+pack_slug: tscs
+name: Gno-2.5-TSCS
+family_label: TSCS
+availability_status: scaffold_only
+benchmark_status: not_benchmarked
+geography:
+  - TBD
+language:
+  - TBD
+construct_coverage:
+  - survey-family specific attitude and preference constructs pending variable mapping
+support_boundary:
+  - Scaffold only until licensed/raw TSCS files are available locally and the variable map is validated.
+  - No benchmark claims until actual pack ingestion is implemented against real data.
+unsupported_claims:
+  - Do not report benchmark numbers for TSCS until raw data access is configured.
+  - Do not assume TSCS task alignment is identical to GSS without verified schema mapping.
+data_access_notes:
+  - Raw TSCS data is not present in this repo.
+  - Licensing, access path, and variable map must be resolved before any benchmark run.
+todos:
+  - Wire licensed TSCS raw path into the ingestion stub.
+  - Finalize variable-to-question-family mapping.
+  - Confirm geography, language, and sampling metadata fields.
+dataset:
+  sources:
+    - TSCS raw files not yet mounted in repo
+  primary_input: data/interim/tscs_survey_records.jsonl
+  ingestion_entrypoint: src/spbce/preprocessing/tscs.py
+  preprocessing_entrypoint: src/spbce/preprocessing/tscs.py
+task:
+  family: survey_prior
+  task_type: demographic_conditioned_response_prior
+  target_format: categorical response distribution
+  supported_input_schema: SurveyRecord
+  question_families:
+    - TBD after variable audit
+  target_families:
+    - observed_distribution
+schema_mapping:
+  canonical_record: SurveyRecord
+  group_unit: wave x subgroup x question aggregate
+  required_fields:
+    - question_id
+    - question_family
+    - survey_wave
+    - observed_distribution
+split_strategies:
+  - group_aware
+  - temporal
+  - held_out_question_family
+  - held_out_population
+candidate_variants:
+  - variant_id: majority_distribution
+    trainer: survey_majority
+    display_name: Majority baseline
+    shippable_candidate: false
+  - variant_id: simple_supervised
+    trainer: survey_simple
+    display_name: Simple supervised
+    shippable_candidate: true
+  - variant_id: embedding_catboost_hashing
+    trainer: survey_embedding
+    backend: hashing
+    display_name: Hashing embedding CatBoost
+    shippable_candidate: true
+  - variant_id: embedding_catboost
+    trainer: survey_embedding
+    backend: transformers
+    display_name: Transformer embedding CatBoost
+    shippable_candidate: false
+  - variant_id: embedding_catboost_calibrated
+    trainer: survey_embedding
+    backend: transformers
+    calibrated: true
+    display_name: Transformer embedding CatBoost calibrated
+    shippable_candidate: false
+calibration:
+  residual_modes:
+    - question_family
+metrics:
+  - js_divergence
+  - worst_slice_js
+  - nll
+  - ece
+docs:
+  dataset_card: docs/dataset_cards/tscs.md
+  pack_card: docs/pack_cards/gno_2_5_tscs.md
+outputs:
+  split_dir: data/processed/packs/tscs/splits
+  artifact_root: data/processed/packs/tscs/artifacts
+  report_root: reports/packs/tscs
+  training_summary: reports/packs/tscs/training_summary.json
+  benchmark_summary_json: reports/packs/tscs/benchmark_summary.json
+  benchmark_summary_markdown: reports/packs/tscs/benchmark_summary.md
+  selection_summary_json: reports/packs/tscs/best_model_selection.json
+  selection_summary_markdown: reports/packs/tscs/best_model_selection.md
+  failure_mode_notes: reports/packs/tscs/failure_modes.md
+  support_notes: reports/packs/tscs/support_uncertainty.md

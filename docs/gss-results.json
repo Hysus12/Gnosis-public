@@ -1,0 +1,53 @@
+{
+  "question_year": {
+    "train": 2125,
+    "validation": 565,
+    "test": 549,
+    "metrics": {
+      "heuristic": {
+        "probability_mae": 0.1505850462152164,
+        "top_option_accuracy": 0.43897996357012753,
+        "js_divergence": 0.0714545985697113
+      },
+      "ridge": {
+        "probability_mae": 0.06462695487132017,
+        "top_option_accuracy": 0.7741347905282332,
+        "js_divergence": 0.01711064363978288
+      }
+    }
+  },
+  "group_aware": {
+    "train": 2159,
+    "validation": 539,
+    "test": 541,
+    "metrics": {
+      "heuristic": {
+        "probability_mae": 0.15099364176311655,
+        "top_option_accuracy": 0.45286506469500926,
+        "js_divergence": 0.0649723359200992
+      },
+      "ridge": {
+        "probability_mae": 0.06594323808843269,
+        "top_option_accuracy": 0.7634011090573013,
+        "js_divergence": 0.017198525358267127
+      }
+    }
+  },
+  "temporal": {
+    "train": 2057,
+    "validation": 494,
+    "test": 688,
+    "metrics": {
+      "heuristic": {
+        "probability_mae": 0.14814288169183867,
+        "top_option_accuracy": 0.5072674418604651,
+        "js_divergence": 0.0629765005571071
+      },
+      "ridge": {
+        "probability_mae": 0.07055658187018315,
+        "top_option_accuracy": 0.6875,
+        "js_divergence": 0.021694818425668217
+      }
+    }
+  }
+}

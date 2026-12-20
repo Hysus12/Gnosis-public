@@ -1,0 +1,129 @@
+pack_id: Gno-2.5-GSS
+pack_slug: gss
+name: Gno-2.5-GSS
+family_label: General Social Survey
+availability_status: runnable
+benchmark_status: benchmarked
+geography:
+  - US
+language:
+  - en
+construct_coverage:
+  - interpersonal trust
+  - fairness
+  - helpfulness
+  - party identification
+  - ideology
+  - national spending attitudes
+support_boundary:
+  - US-only public-use GSS aggregates.
+  - Within-family generalization only across GSS subgroup, temporal, question-family, and held-out-population splits.
+  - No claim of cross-family transfer to other survey programs or behavior datasets.
+unsupported_claims:
+  - Do not use this pack to claim cross-family generalization.
+  - Do not use this pack as evidence for purchase or merchant-behavior prediction.
+data_access_notes:
+  - Uses the local public-use GSS-derived survey records already present in this repo.
+todos:
+  - Extend question-family coverage only after verifying the canonical variable mapping remains stable.
+dataset:
+  sources:
+    - NORC General Social Survey public-use cumulative file
+  primary_input: data/interim/gss_survey_records.jsonl
+  ingestion_entrypoint: scripts/ingest_gss_microdata.py
+  preprocessing_entrypoint: src/spbce/preprocessing/gss.py
+task:
+  family: survey_prior
+  task_type: opinion_distribution_prediction
+  target_format: categorical response distribution
+  supported_input_schema: SurveyRecord
+  question_families:
+    - trust/helpful/fair attitudinal batteries
+    - party identification
+    - ideology
+    - national spending priorities
+  target_families:
+    - observed_distribution
+schema_mapping:
+  canonical_record: SurveyRecord
+  group_unit: question x year x subgroup aggregate
+  population_fields:
+    - country
+    - population_struct.age_band
+    - population_struct.gender
+    - population_struct.education
+  target_field: observed_distribution
+split_strategies:
+  - group_aware
+  - temporal
+  - held_out_question_family
+  - held_out_population
+candidate_variants:
+  - variant_id: majority_distribution
+    trainer: survey_majority
+    display_name: Majority baseline
+    shippable_candidate: false
+  - variant_id: simple_supervised
+    trainer: survey_simple
+    display_name: Simple supervised
+    shippable_candidate: true
+  - variant_id: embedding_catboost_hashing
+    trainer: survey_embedding
+    backend: hashing
+    artifact_group: hashing_baseline
+    display_name: Hashing embedding CatBoost
+    shippable_candidate: true
+    params:
+      hashing_n_features: 128
+      iterations: 48
+      depth: 4
+      order_augmentation_samples: 0
+      calibration_num_folds: 2
+  - variant_id: embedding_catboost
+    trainer: survey_embedding
+    backend: hashing
+    artifact_group: research_hashing
+    display_name: Raw embedding CatBoost
+    shippable_candidate: false
+    params:
+      hashing_n_features: 256
+      iterations: 64
+      depth: 5
+      order_augmentation_samples: 0
+      calibration_num_folds: 2
+  - variant_id: embedding_catboost_calibrated
+    trainer: survey_embedding
+    backend: hashing
+    artifact_group: research_hashing
+    calibrated: true
+    display_name: Calibrated embedding CatBoost
+    shippable_candidate: false
+    params:
+      hashing_n_features: 256
+      iterations: 64
+      depth: 5
+      order_augmentation_samples: 0
+      calibration_num_folds: 2
+calibration:
+  residual_modes:
+    - question_family
+metrics:
+  - js_divergence
+  - worst_slice_js
+  - nll
+  - ece
+  - top_option_accuracy
+docs:
+  dataset_card: docs/dataset_cards/gss.md
+  pack_card: docs/pack_cards/gno_2_5_gss.md
+outputs:
+  split_dir: data/processed/packs/gss/splits
+  artifact_root: data/processed/packs/gss/artifacts
+  report_root: reports/packs/gss
+  training_summary: reports/packs/gss/training_summary.json
+  benchmark_summary_json: reports/packs/gss/benchmark_summary.json
+  benchmark_summary_markdown: reports/packs/gss/benchmark_summary.md
+  selection_summary_json: reports/packs/gss/best_model_selection.json
+  selection_summary_markdown: reports/packs/gss/best_model_selection.md
+  failure_mode_notes: reports/packs/gss/failure_modes.md
+  support_notes: reports/packs/gss/support_uncertainty.md

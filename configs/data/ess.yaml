@@ -1,0 +1,61 @@
+dataset_id: ess_rounds_10_11
+study_id: ess_public_release
+survey_family: ESS
+source_paths:
+  - data/raw/ess/ESS10e03_3.sav
+  - data/raw/ess/ESS11e04_1.sav
+country_column: cntry
+source_language: not_available_in_selected_release
+translation_source: ess_official_country_specific_translations_questionnaire_language_not_exposed
+wave_column: essround
+weight_column: anweight
+survey_mode: face_to_face
+min_sample_size: 60
+group_keys:
+  - survey_wave
+  - survey_year
+  - country
+  - gender
+  - age_band
+  - education
+population_mapping:
+  gender: gender
+  age_band: age_band
+  education: education
+question_specs:
+  - question_id: ppltrst
+    question_family: trust
+    column: ppltrst
+    question_text: Most people can be trusted or you can't be too careful
+    question_type: ordinal_scale
+    option_allowlist: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+  - question_id: pplfair
+    question_family: fairness
+    column: pplfair
+    question_text: Most people try to take advantage or try to be fair
+    question_type: ordinal_scale
+    option_allowlist: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+  - question_id: pplhlp
+    question_family: helpfulness
+    column: pplhlp
+    question_text: Most of the time people helpful or mostly looking out for themselves
+    question_type: ordinal_scale
+    option_allowlist: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+  - question_id: lrscale
+    question_family: ideology
+    column: lrscale
+    question_text: Placement on left-right political scale
+    question_type: ordinal_scale
+    option_allowlist: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+construct_alignment:
+  exact_anchor:
+    - ppltrst -> trust
+    - pplfair -> fairness
+    - pplhlp -> helpfulness
+    - lrscale -> ideology
+  approximate_match:
+    - polintr -> political_interest
+  excluded_for_now:
+    - vote -> election timing and eligibility are not harmonized enough for the current opinion-pack framing
+    - contplt -> participation behavior, not the same task as attitude-distribution prediction
+    - lnghom1 -> respondent home language, not questionnaire source language

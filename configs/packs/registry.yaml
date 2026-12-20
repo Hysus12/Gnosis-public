@@ -1,0 +1,76 @@
+packs:
+  - pack_id: Gno-2.5-ESS
+    config_path: configs/packs/ess.yaml
+    task_type: opinion_distribution_prediction
+    geography:
+      - Europe
+      - multi-country
+    language:
+      - multi-language
+    construct_coverage:
+      - social trust
+      - fairness
+      - helpfulness
+      - ideology / left-right
+    supported_input_schema: SurveyRecord
+    model_artifact_path: data/processed/packs/ess/artifacts/selected/research_best.joblib
+    benchmark_status: benchmarked
+    pack_status: research_only
+  - pack_id: Gno-2.5-ANES
+    config_path: configs/packs/anes.yaml
+    task_type: opinion_distribution_prediction
+    geography:
+      - United States
+    language:
+      - English
+    construct_coverage:
+      - party identification
+      - ideology
+      - trust in government
+    supported_input_schema: SurveyRecord
+    model_artifact_path: data/processed/packs/anes/artifacts/selected/research_best.joblib
+    benchmark_status: benchmarked
+    pack_status: experimental
+  - pack_id: Gno-2.5-GSS
+    config_path: configs/packs/gss.yaml
+    task_type: opinion_distribution_prediction
+    geography:
+      - US
+    language:
+      - en
+    construct_coverage:
+      - interpersonal trust
+      - ideology
+      - national spending attitudes
+    supported_input_schema: SurveyRecord
+    model_artifact_path: data/processed/packs/gss/artifacts/selected/research_best.joblib
+    benchmark_status: benchmarked
+    pack_status: experimental
+  - pack_id: Gno-2.5-TSCS
+    config_path: configs/packs/tscs.yaml
+    task_type: demographic_conditioned_response_prior
+    geography:
+      - TBD
+    language:
+      - TBD
+    construct_coverage:
+      - pending variable audit
+    supported_input_schema: SurveyRecord
+    model_artifact_path: data/processed/packs/tscs/artifacts/selected/research_best.joblib
+    benchmark_status: scaffolded
+    pack_status: scaffold_only
+  - pack_id: Gno-2.5-OEC1
+    config_path: configs/packs/oec1.yaml
+    task_type: purchase_behavior_outcome_modeling
+    geography:
+      - TBD
+    language:
+      - TBD
+    construct_coverage:
+      - consumer behavior
+      - merchant category preference
+      - purchase-linked outcomes
+    supported_input_schema: PairedSurveyBehaviorRecord
+    model_artifact_path: data/processed/packs/oec1/artifacts/selected/research_best.joblib
+    benchmark_status: partial
+    pack_status: scaffold_only

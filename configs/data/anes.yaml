@@ -1,0 +1,35 @@
+dataset_id: anes_time_series
+study_id: anes_time_series_cumulative
+survey_family: ANES
+source_path: data/raw/anes/anes_timeseries_cdf_stata_20260205.zip
+file_format: dta
+country: United States
+language_column: VCF0018a
+source_language: en
+year_column: VCF0004
+wave_column: VCF0004
+weight_column: VCF0009z
+survey_mode: mixed_mode
+min_sample_size: 80
+group_keys:
+  - VCF0004
+  - VCF0102
+  - VCF0104
+  - VCF0110
+population_mapping:
+  age_band: VCF0102
+  gender: VCF0104
+  education: VCF0110
+question_specs:
+  - question_id: partyid
+    question_family: partyid
+    column: VCF0301
+    question_text: Generally speaking, do you usually think of yourself as a Republican, Democrat, Independent, or what?
+  - question_id: ideology
+    question_family: ideology
+    column: VCF0803
+    question_text: Where would you place yourself on the liberal-conservative scale?
+  - question_id: trustgov
+    question_family: trust_gov
+    column: VCF0606
+    question_text: How much of the time can people trust the government in Washington to do what is right?

@@ -1,0 +1,13 @@
+feature_flags:
+  predicted_overlay: false
+  use_pie_for_two_or_three_options: false
+
+supported_packs:
+  - Gno-2.5-GSS
+  - Gno-2.5-ANES
+  - Gno-2.5-ESS
+
+max_scenarios_per_pack: 10
+prefer_latest_data: true
+
+scenario_overrides: {}

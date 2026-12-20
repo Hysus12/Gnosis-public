@@ -1,0 +1,33 @@
+experiment_name: factorized_transfer_suite
+input: data/interim/multi_survey_records_v1.jsonl
+bundle_dir: data/processed/frozen_benchmarks/multi_survey_v1
+text_embedder_backend: hashing
+hashing_n_features: 128
+calibration_residual_modes: [question_family]
+variants:
+  - label: embedding_baseline
+    model_family: embedding_catboost
+  - label: factorized_erm
+    model_family: factorized
+    variant: erm
+    environment_definition: survey_family
+  - label: factorized_dann
+    model_family: factorized
+    variant: dann
+    environment_definition: survey_family
+  - label: factorized_fishr
+    model_family: factorized
+    variant: fishr
+    environment_definition: survey_family
+  - label: factorized_mldg
+    model_family: factorized
+    variant: mldg
+    environment_definition: survey_family
+  - label: factorized_dann_survey_country
+    model_family: factorized
+    variant: dann
+    environment_definition: survey_family_x_country
+  - label: factorized_dann_survey_language
+    model_family: factorized
+    variant: dann
+    environment_definition: survey_family_x_language

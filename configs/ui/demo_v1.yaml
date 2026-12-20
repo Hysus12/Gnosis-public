@@ -1,0 +1,51 @@
+feature_flags:
+  predicted_overlay: false
+dimensions:
+  survey_year:
+    label: Survey year
+  survey_wave:
+    label: Survey wave
+  country:
+    label: Country
+  age_band:
+    label: Age band
+  gender:
+    label: Gender
+  education:
+    label: Education
+packs:
+  Gno-2.5-GSS:
+    supported_dimensions:
+      - survey_year
+      - age_band
+      - gender
+      - education
+    presets:
+      - scenario_id: gss_strong_republican
+        label: "GSS: strong Republicans"
+        question_family: partyid
+        answer_bucket: strong republican
+  Gno-2.5-ANES:
+    supported_dimensions:
+      - survey_year
+      - age_band
+      - gender
+      - education
+    presets:
+      - scenario_id: anes_strong_republican
+        label: "ANES: strong Republicans"
+        question_family: partyid
+        answer_bucket: Strong Republican
+  Gno-2.5-ESS:
+    supported_dimensions:
+      - survey_wave
+      - survey_year
+      - country
+      - age_band
+      - gender
+      - education
+    presets:
+      - scenario_id: ess_low_fairness
+        label: "ESS: low fairness cohort"
+        question_family: fairness
+        answer_bucket: low (0-3)

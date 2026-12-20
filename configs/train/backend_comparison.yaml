@@ -1,0 +1,15 @@
+experiment_name: multilingual_backend_comparison
+input: data/interim/multi_survey_records_v1.jsonl
+bundle_dir: data/processed/frozen_benchmarks/multi_survey_v1
+calibration_residual_modes: [question_family]
+backends:
+  - label: hashing
+    text_embedder_backend: hashing
+    text_embedder_model_name: intfloat/multilingual-e5-base
+    hashing_n_features: 128
+  - label: e5_large_instruct
+    text_embedder_backend: transformers
+    text_embedder_model_name: intfloat/multilingual-e5-large-instruct
+  - label: labse
+    text_embedder_backend: transformers
+    text_embedder_model_name: sentence-transformers/LaBSE

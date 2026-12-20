@@ -1,0 +1,135 @@
+pack_id: Gno-2.5-ESS
+pack_slug: ess
+name: Gno-2.5-ESS
+family: ESS
+family_label: European Social Survey
+default_status: research_only
+availability_status: runnable
+benchmark_status: benchmarked
+geography:
+  - Europe
+  - multi-country
+language:
+  - multi-language
+construct_coverage:
+  - social trust
+  - fairness
+  - helpfulness
+  - ideology / left-right
+support_boundary:
+  - ESS rounds 10 and 11 only in the current runnable subset.
+  - Within-family ESS evidence only across grouped ESS aggregates.
+  - Research-only pack because language metadata is incomplete and ESS access / use boundaries need explicit caution.
+unsupported_claims:
+  - Do not use this pack to claim cross-family generalization beyond ESS.
+  - Do not present this pack as commercially deployable by default.
+  - Do not infer questionnaire language or per-language performance from this release.
+data_access_notes:
+  - Uses local official ESS integrated files for rounds 10 and 11.
+  - ESS data access is routed through the ESS data portal / Sikt workflow.
+  - The ESS disclaimer states the data are available for not-for-profit purposes; treat commercial deployment as out of scope unless legal review says otherwise.
+todos:
+  - Expand beyond rounds 10 and 11 only after stable cross-round availability is verified.
+  - Add leave_one_language_out only if questionnaire-language metadata becomes available.
+dataset:
+  sources:
+    - European Social Survey integrated rounds 10 and 11
+  primary_input: data/interim/ess_survey_records.jsonl
+  ingestion_entrypoint: scripts/ingest_ess_microdata.py
+  preprocessing_entrypoint: src/spbce/preprocessing/ess.py
+task:
+  family: survey_prior
+  task_type: opinion_distribution_prediction
+  target_format: categorical response distribution
+  supported_input_schema: SurveyRecord
+  question_families:
+    - trust
+    - fairness
+    - helpfulness
+    - ideology
+  target_families:
+    - observed_distribution
+schema_mapping:
+  canonical_record: SurveyRecord
+  group_unit: round x year x country x age_band x gender x education aggregate
+  population_fields:
+    - country
+    - population_struct.age_band
+    - population_struct.gender
+    - population_struct.education
+  target_field: observed_distribution
+split_strategies:
+  - group_aware
+  - temporal
+  - held_out_question_family
+  - held_out_population
+  - leave_one_country_out
+candidate_variants:
+  - variant_id: majority_distribution
+    trainer: survey_majority
+    display_name: Majority baseline
+    shippable_candidate: false
+  - variant_id: simple_supervised
+    trainer: survey_simple
+    display_name: Simple supervised
+    shippable_candidate: true
+  - variant_id: embedding_catboost_hashing
+    trainer: survey_embedding
+    backend: hashing
+    artifact_group: hashing_baseline
+    display_name: Hashing embedding CatBoost
+    shippable_candidate: true
+    params:
+      hashing_n_features: 128
+      iterations: 48
+      depth: 4
+      order_augmentation_samples: 0
+      calibration_num_folds: 2
+  - variant_id: embedding_catboost
+    trainer: survey_embedding
+    backend: hashing
+    artifact_group: research_hashing
+    display_name: Raw embedding CatBoost
+    shippable_candidate: false
+    params:
+      hashing_n_features: 256
+      iterations: 64
+      depth: 5
+      order_augmentation_samples: 0
+      calibration_num_folds: 2
+  - variant_id: embedding_catboost_calibrated
+    trainer: survey_embedding
+    backend: hashing
+    artifact_group: research_hashing
+    calibrated: true
+    display_name: Calibrated embedding CatBoost
+    shippable_candidate: false
+    params:
+      hashing_n_features: 256
+      iterations: 64
+      depth: 5
+      order_augmentation_samples: 0
+      calibration_num_folds: 2
+calibration:
+  residual_modes:
+    - question_family
+metrics:
+  - js_divergence
+  - worst_slice_js
+  - nll
+  - ece
+  - top_option_accuracy
+docs:
+  dataset_card: docs/dataset_cards/ess.md
+  pack_card: docs/pack_cards/gno_2_5_ess.md
+outputs:
+  split_dir: data/processed/packs/ess/splits
+  artifact_root: data/processed/packs/ess/artifacts
+  report_root: reports/packs/ess
+  training_summary: reports/packs/ess/training_summary.json
+  benchmark_summary_json: reports/packs/ess/benchmark_summary.json
+  benchmark_summary_markdown: reports/packs/ess/benchmark_summary.md
+  selection_summary_json: reports/packs/ess/best_model_selection.json
+  selection_summary_markdown: reports/packs/ess/best_model_selection.md
+  failure_mode_notes: reports/packs/ess/failure_modes.md
+  support_notes: reports/packs/ess/support_uncertainty.md

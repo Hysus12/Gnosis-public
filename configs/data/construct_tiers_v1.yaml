@@ -1,0 +1,194 @@
+version: 1
+tiers:
+  tier1_exact:
+    label: Tier 1
+    description: Exact cross-survey anchors suitable for the main transfer benchmark.
+  tier2_approximate:
+    label: Tier 2
+    description: Approximate paraphrase matches that are useful for auxiliary training but too noisy for the strict benchmark.
+  tier3_noisy:
+    label: Tier 3
+    description: Questionable or likely wrong merges that should be removed from the main construct benchmark.
+
+entries:
+  - survey_family: GSS
+    source_variable: trust
+    current_question_family: trust
+    proposed_family: trust
+    tier: tier1_exact
+    mapping_quality_label: exact_anchor
+    benchmark_action: keep
+    scale_direction: higher_more_trust
+    polarity: positive
+    reverse_coded: false
+    mapping_confidence: 0.98
+    notes: Binary trust anchor closely aligned with ESS `ppltrst` and WVSEVS `A165`.
+
+  - survey_family: ESS
+    source_variable: ppltrst
+    current_question_family: trust
+    proposed_family: trust
+    tier: tier1_exact
+    mapping_quality_label: exact_anchor
+    benchmark_action: keep
+    scale_direction: higher_more_trust
+    polarity: positive
+    reverse_coded: false
+    mapping_confidence: 0.99
+    notes: Canonical 0-10 trust ladder with explicit endpoint labels.
+
+  - survey_family: WVSEVS
+    source_variable: A165
+    current_question_family: trust
+    proposed_family: trust
+    tier: tier1_exact
+    mapping_quality_label: exact_anchor
+    benchmark_action: keep
+    scale_direction: higher_more_trust
+    polarity: positive
+    reverse_coded: false
+    mapping_confidence: 0.99
+    notes: Direct trust anchor shared with ESS/GSS wording.
+
+  - survey_family: GSS
+    source_variable: polviews
+    current_question_family: ideology
+    proposed_family: ideology
+    tier: tier1_exact
+    mapping_quality_label: exact_anchor
+    benchmark_action: keep
+    scale_direction: higher_more_right
+    polarity: mixed
+    reverse_coded: false
+    mapping_confidence: 0.96
+    notes: Self-placement ideology scale aligned with ESS `lrscale` and WVSEVS `E033`.
+
+  - survey_family: ESS
+    source_variable: lrscale
+    current_question_family: ideology
+    proposed_family: ideology
+    tier: tier1_exact
+    mapping_quality_label: exact_anchor
+    benchmark_action: keep
+    scale_direction: higher_more_right
+    polarity: mixed
+    reverse_coded: false
+    mapping_confidence: 0.98
+    notes: Left-right self-placement anchor.
+
+  - survey_family: WVSEVS
+    source_variable: E033
+    current_question_family: ideology
+    proposed_family: ideology
+    tier: tier1_exact
+    mapping_quality_label: exact_anchor
+    benchmark_action: keep
+    scale_direction: higher_more_right
+    polarity: mixed
+    reverse_coded: false
+    mapping_confidence: 0.98
+    notes: Left-right self-placement anchor.
+
+  - survey_family: GSS
+    source_variable: fair
+    current_question_family: fairness
+    proposed_family: fairness
+    tier: tier2_approximate
+    mapping_quality_label: approximate_match
+    benchmark_action: move_to_approximate_only_bucket
+    scale_direction: higher_more_fair
+    polarity: positive
+    reverse_coded: false
+    mapping_confidence: 0.73
+    notes: Close paraphrase to ESS `pplfair`, but binary/ternary wording and `depends` option create non-trivial scale mismatch.
+
+  - survey_family: ESS
+    source_variable: pplfair
+    current_question_family: fairness
+    proposed_family: fairness
+    tier: tier2_approximate
+    mapping_quality_label: approximate_match
+    benchmark_action: move_to_approximate_only_bucket
+    scale_direction: higher_more_fair
+    polarity: positive
+    reverse_coded: false
+    mapping_confidence: 0.76
+    notes: Matches GSS fairness direction, but 0-10 endpoint labeling creates translation and interpolation noise.
+
+  - survey_family: GSS
+    source_variable: helpful
+    current_question_family: helpfulness
+    proposed_family: helpfulness
+    tier: tier2_approximate
+    mapping_quality_label: approximate_match
+    benchmark_action: move_to_approximate_only_bucket
+    scale_direction: higher_more_helpful
+    polarity: positive
+    reverse_coded: false
+    mapping_confidence: 0.72
+    notes: Approximate anchor with ESS `pplhlp`; binary/ternary wording and `depends` option weaken exact alignment.
+
+  - survey_family: ESS
+    source_variable: pplhlp
+    current_question_family: helpfulness
+    proposed_family: helpfulness
+    tier: tier2_approximate
+    mapping_quality_label: approximate_match
+    benchmark_action: move_to_approximate_only_bucket
+    scale_direction: higher_more_helpful
+    polarity: positive
+    reverse_coded: false
+    mapping_confidence: 0.75
+    notes: Approximate match to GSS helpfulness question with denser scale and explicit endpoints.
+
+  - survey_family: GSS
+    source_variable: partyid
+    current_question_family: partyid
+    proposed_family: party_identification
+    tier: tier3_noisy
+    mapping_quality_label: questionable_merge
+    benchmark_action: split
+    scale_direction: higher_more_republican
+    polarity: mixed
+    reverse_coded: false
+    mapping_confidence: 0.25
+    notes: Party identification is not the same construct as left-right ideology and should not be merged into ideology benchmarks.
+
+  - survey_family: GSS
+    source_variable: natheal
+    current_question_family: natheal
+    proposed_family: public_spending_health
+    tier: tier3_noisy
+    mapping_quality_label: likely_wrong_merge
+    benchmark_action: drop_from_main_benchmark
+    scale_direction: higher_more_spending
+    polarity: policy_preference
+    reverse_coded: true
+    mapping_confidence: 0.1
+    notes: Government spending preference is a policy-surface item, not a general ideology anchor.
+
+  - survey_family: GSS
+    source_variable: natcrime
+    current_question_family: natcrime
+    proposed_family: public_spending_crime
+    tier: tier3_noisy
+    mapping_quality_label: likely_wrong_merge
+    benchmark_action: drop_from_main_benchmark
+    scale_direction: higher_more_spending
+    polarity: policy_preference
+    reverse_coded: true
+    mapping_confidence: 0.1
+    notes: Government spending on crime is issue-specific and empirically confuses with ideology in retrieval space.
+
+  - survey_family: GSS
+    source_variable: natenvir
+    current_question_family: natenvir
+    proposed_family: public_spending_environment
+    tier: tier3_noisy
+    mapping_quality_label: likely_wrong_merge
+    benchmark_action: drop_from_main_benchmark
+    scale_direction: higher_more_spending
+    polarity: policy_preference
+    reverse_coded: true
+    mapping_confidence: 0.1
+    notes: Environmental spending preference should not be benchmarked as a direct ideology proxy.

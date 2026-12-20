@@ -1,0 +1,17 @@
+experiment_name: leave_one_survey_out_calibration_ablation
+input: data/interim/multi_survey_records_v1.jsonl
+bundle_dir: data/processed/frozen_benchmarks/multi_survey_v1
+text_embedder_backend: hashing
+text_embedder_model_name: intfloat/multilingual-e5-base
+hashing_n_features: 128
+calibration_variants:
+  - name: embedding_catboost
+    residual_modes: []
+  - name: embedding_catboost_global
+    residual_modes: []
+  - name: embedding_catboost_question_family
+    residual_modes: [question_family]
+  - name: embedding_catboost_survey_family
+    residual_modes: [survey_family]
+  - name: embedding_catboost_survey_then_question_backoff
+    residual_modes: [survey_family, question_family]

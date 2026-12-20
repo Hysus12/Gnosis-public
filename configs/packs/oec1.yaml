@@ -1,0 +1,89 @@
+pack_id: Gno-2.5-OEC1
+pack_slug: oec1
+name: Gno-2.5-OEC1
+family_label: Open e-commerce 1.0
+availability_status: scaffold_only
+benchmark_status: partial
+geography:
+  - TBD
+language:
+  - TBD
+construct_coverage:
+  - consumer behavior
+  - merchant category preference
+  - purchase-linked outcomes
+support_boundary:
+  - Behavior-domain scaffold only until aligned OEC1 records are available in the parallel pack task format.
+  - Do not coerce OEC1 into classic survey-only outputs when the raw task is behavior-centric.
+unsupported_claims:
+  - Do not present OEC1 as a classic survey-family pack.
+  - Do not fabricate survey-style topline predictions for behavior-only fields.
+data_access_notes:
+  - No OEC1 raw files are present in this repo.
+  - Parallel compatible task format must be validated against actual merchant/product/category fields.
+todos:
+  - Finalize OEC1 pack input schema for purchase and preference outcomes.
+  - Map merchant category and product family holdout units once raw data is available.
+  - Add behavior-model candidate set after schema validation.
+dataset:
+  sources:
+    - Open e-commerce 1.0 raw export not yet mounted in repo
+  primary_input: data/interim/oec1_behavior_records.jsonl
+  ingestion_entrypoint: src/spbce/preprocessing/oec1.py
+  preprocessing_entrypoint: src/spbce/preprocessing/oec1.py
+task:
+  family: behavior_outcome
+  task_type: purchase_behavior_outcome_modeling
+  target_format: scalar purchase / behavior outcome with parallel survey-context features
+  supported_input_schema: PairedSurveyBehaviorRecord
+  question_families:
+    - preference prompts paired to behavior outcomes
+  target_families:
+    - purchase rate
+    - conversion proxy
+    - segmentation / preference outcome
+schema_mapping:
+  canonical_record: PairedSurveyBehaviorRecord
+  parallel_pack_task_format: oec1_behavior_pack_record_v1
+  group_unit: population x product_family x merchant_category x time window
+  target_field: actual_outcome.outcome_value
+split_strategies:
+  - temporal
+  - held_out_category
+  - held_out_population
+  - held_out_product_family
+candidate_variants:
+  - variant_id: majority_behavior_rate
+    trainer: behavior_baseline
+    display_name: Mean outcome baseline
+    shippable_candidate: false
+  - variant_id: behavior_hashing_baseline
+    trainer: behavior_hashing
+    display_name: Hashing behavior baseline
+    shippable_candidate: true
+  - variant_id: behavior_embedding_catboost
+    trainer: behavior_embedding
+    backend: transformers
+    display_name: Embedding CatBoost behavior model
+    shippable_candidate: false
+calibration:
+  residual_modes: []
+metrics:
+  - mae
+  - rmse
+  - r2
+  - spearman
+docs:
+  dataset_card: docs/dataset_cards/open_ecommerce_1.md
+  pack_card: docs/pack_cards/gno_2_5_oec1.md
+outputs:
+  split_dir: data/processed/packs/oec1/splits
+  artifact_root: data/processed/packs/oec1/artifacts
+  report_root: reports/packs/oec1
+  training_summary: reports/packs/oec1/training_summary.json
+  benchmark_summary_json: reports/packs/oec1/benchmark_summary.json
+  benchmark_summary_markdown: reports/packs/oec1/benchmark_summary.md
+  selection_summary_json: reports/packs/oec1/best_model_selection.json
+  selection_summary_markdown: reports/packs/oec1/best_model_selection.md
+  failure_mode_notes: reports/packs/oec1/failure_modes.md
+  support_notes: reports/packs/oec1/support_uncertainty.md
